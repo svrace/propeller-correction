@@ -1,0 +1,4 @@
+repeat,fold,holdout,target,name,value
+0,0,Slow Flyer,both,n_train_props_used,62
+0,1,Sport,both,n_train_props_used,42
+0,2,Thin Electric,both,n_train_props_used,42

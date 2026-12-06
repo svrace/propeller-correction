@@ -1,0 +1,2 @@
+repeat,fold,fold_mean_nrmse_CT,fold_median_nrmse_CT,fold_mean_rmse_CT,fold_mean_nrmse_CP,fold_median_nrmse_CP,fold_mean_rmse_CP,fold_mean_rmse_eta,fold_median_rmse_eta
+0,0,0.12631298277416023,0.12324396055801329,0.006511149560409048,0.12707333417809505,0.11141707242628512,0.003783958949183095,0.07448928150360629,0.08115849537175651

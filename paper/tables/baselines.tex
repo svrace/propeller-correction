@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Grouped 10$\times$5 CV (76 propellers)} & \multicolumn{3}{c}{Leave one family out} & \multicolumn{3}{c}{Diameter split (10 propellers $\ge$16\,in)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Model & $C_T$ (\%) & $C_P$ (\%) & $\eta$ & $C_T$ (\%) & $C_P$ (\%) & $\eta$ & $C_T$ (\%) & $C_P$ (\%) & $\eta$ \\
+\midrule
+B0 APC as published & 16.7 & 13.4 & 0.051 & 16.7 & 13.4 & \textbf{\underline{0.051}} & 22.6 & 14.3 & \textbf{\underline{0.069}} \\
+B1 global linear & 14.4 & 13.3 & 0.053 & 15.5 & 13.6 & 0.062 & 29.6 & 17.8 & 0.083 \\
+B2 Reynolds ridge & 9.9$^{*}$ & 9.7$^{*}$ & 0.061$^{(\times)}$ & \textbf{\underline{10.6}} & \underline{12.1} & 0.068 & 15.2 & \textbf{\underline{9.3}} & 0.101 \\
+B3 gradient boosting & 8.1$^{*}$ & 9.5$^{*}$ & 0.054 & 16.8 & 22.7 & 0.122 & \textbf{\underline{11.2}} & 11.0 & 0.080 \\
+B3 MLP & \underline{7.9}$^{*}$ & \underline{8.0}$^{*}$ & \underline{0.049} & 21.3 & 21.2 & 0.169 & 20.5 & 13.3 & 0.198 \\
+B4 K\&M model B & 13.7 & 17.6$^{\times}$ & 0.076$^{\times}$ & 14.7 & 23.0 & 0.107 & 12.4 & 29.2 & 0.135 \\
+B4 K\&M model A (+ static) & 13.0$^{*}$ & 12.9 & 0.087$^{\times}$ & 14.2 & 15.7 & 0.084 & 16.1 & 21.0 & 0.130 \\
+\midrule
+Hybrid: APC + HGB residual & \textbf{7.3}$^{*}$ & \textbf{6.9}$^{*}$ & \textbf{0.036}$^{*}$ & 11.7 & \textbf{11.6} & 0.072 & 12.3 & 11.1 & 0.081 \\
+\bottomrule
+\end{tabular}

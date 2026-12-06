@@ -1,0 +1,37 @@
+repeat,fold,holdout,target,name,value
+0,0,Slow Flyer,CT,l2_regularization,0.05547119471592124
+0,0,Slow Flyer,CT,learning_rate,0.13872603000546077
+0,0,Slow Flyer,CT,max_iter,423.0
+0,0,Slow Flyer,CT,max_leaf_nodes,11.0
+0,0,Slow Flyer,CT,min_samples_leaf,14.0
+0,0,Slow Flyer,CT,inner_nrmse,0.09823740324174539
+0,0,Slow Flyer,CP,l2_regularization,0.05547119471592124
+0,0,Slow Flyer,CP,learning_rate,0.13872603000546077
+0,0,Slow Flyer,CP,max_iter,423.0
+0,0,Slow Flyer,CP,max_leaf_nodes,11.0
+0,0,Slow Flyer,CP,min_samples_leaf,14.0
+0,0,Slow Flyer,CP,inner_nrmse,0.10142088282007661
+0,1,Sport,CT,l2_regularization,0.05547119471592124
+0,1,Sport,CT,learning_rate,0.13872603000546077
+0,1,Sport,CT,max_iter,423.0
+0,1,Sport,CT,max_leaf_nodes,11.0
+0,1,Sport,CT,min_samples_leaf,14.0
+0,1,Sport,CT,inner_nrmse,0.12807923199544313
+0,1,Sport,CP,l2_regularization,0.13116515715358082
+0,1,Sport,CP,learning_rate,0.05663670273621733
+0,1,Sport,CP,max_iter,187.0
+0,1,Sport,CP,max_leaf_nodes,14.0
+0,1,Sport,CP,min_samples_leaf,17.0
+0,1,Sport,CP,inner_nrmse,0.123482064985365
+0,2,Thin Electric,CT,l2_regularization,0.05547119471592124
+0,2,Thin Electric,CT,learning_rate,0.13872603000546077
+0,2,Thin Electric,CT,max_iter,423.0
+0,2,Thin Electric,CT,max_leaf_nodes,11.0
+0,2,Thin Electric,CT,min_samples_leaf,14.0
+0,2,Thin Electric,CT,inner_nrmse,0.09409313369414463
+0,2,Thin Electric,CP,l2_regularization,0.05547119471592124
+0,2,Thin Electric,CP,learning_rate,0.13872603000546077
+0,2,Thin Electric,CP,max_iter,423.0
+0,2,Thin Electric,CP,max_leaf_nodes,11.0
+0,2,Thin Electric,CP,min_samples_leaf,14.0
+0,2,Thin Electric,CP,inner_nrmse,0.10562429085697415

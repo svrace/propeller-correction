@@ -1,0 +1,38 @@
+{
+  "CP.inner_nrmse": {
+    "0.07696362461181634": 1
+  },
+  "CP.l2_regularization": {
+    "0.13116515715358082": 1
+  },
+  "CP.learning_rate": {
+    "0.05663670273621733": 1
+  },
+  "CP.max_iter": {
+    "187.0": 1
+  },
+  "CP.max_leaf_nodes": {
+    "14.0": 1
+  },
+  "CP.min_samples_leaf": {
+    "17.0": 1
+  },
+  "CT.inner_nrmse": {
+    "0.07437091690322323": 1
+  },
+  "CT.l2_regularization": {
+    "0.0018469622232007534": 1
+  },
+  "CT.learning_rate": {
+    "0.07070563380273634": 1
+  },
+  "CT.max_iter": {
+    "327.0": 1
+  },
+  "CT.max_leaf_nodes": {
+    "31.0": 1
+  },
+  "CT.min_samples_leaf": {
+    "18.0": 1
+  }
+}

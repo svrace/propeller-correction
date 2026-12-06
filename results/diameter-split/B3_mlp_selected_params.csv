@@ -1,0 +1,13 @@
+repeat,fold,holdout,target,name,value
+0,0,,CT,alpha,0.07239774053661006
+0,0,,CT,batch_size,256
+0,0,,CT,hidden_layer_sizes,"(128, 64)"
+0,0,,CT,learning_rate_init,0.002843690603329668
+0,0,,CT,tol,0.00016206567392037187
+0,0,,CT,inner_nrmse,0.10624010561421782
+0,0,,CP,alpha,0.07239774053661006
+0,0,,CP,batch_size,256
+0,0,,CP,hidden_layer_sizes,"(128, 64)"
+0,0,,CP,learning_rate_init,0.002843690603329668
+0,0,,CP,tol,0.00016206567392037187
+0,0,,CP,inner_nrmse,0.0903145681102645

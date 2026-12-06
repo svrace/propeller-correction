@@ -1,0 +1,12 @@
+{
+  "near_equal_rpm_pairs": 214,
+  "pairs_with_J_overlap": 206,
+  "props_with_usable_pairs": 76,
+  "median_noise_CT": 0.0002364265172980056,
+  "median_noise_CP": 0.0001228136684033668,
+  "p90_noise_CT": 0.00048581615099484925,
+  "p90_noise_CP": 0.00031047554353921824,
+  "median_rel_noise_CT": 0.00395558832637726,
+  "median_rel_noise_CP": 0.0028246693505675673,
+  "mlflow_run_id": "5293d6d87d2844168eb7c7c2dc22bab4"
+}

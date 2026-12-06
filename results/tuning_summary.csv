@@ -1,0 +1,9 @@
+model,target,n_splits,n_distinct_choices,top_share,top_choice
+B2_re_ridge,CP,50,8,0.64,alpha=0.001322240284589594
+B2_re_ridge,CT,50,5,0.68,alpha=605.3082080079017
+B3_hgb,CP,50,3,0.86,l2_regularization=0.05547119471592124; learning_rate=0.13872603000546077; max_iter=423.0; max_leaf_nodes=11.0; min_samples_leaf=14.0
+B3_hgb,CT,50,9,0.5,l2_regularization=0.05547119471592124; learning_rate=0.13872603000546077; max_iter=423.0; max_leaf_nodes=11.0; min_samples_leaf=14.0
+B3_mlp,CP,50,9,0.42,"alpha=0.06581332043291807; batch_size=256; hidden_layer_sizes=(64, 64); learning_rate_init=0.0018571470500322541; tol=0.00011423254155608379"
+B3_mlp,CT,50,8,0.36,"alpha=0.07239774053661006; batch_size=256; hidden_layer_sizes=(128, 64); learning_rate_init=0.002843690603329668; tol=0.00016206567392037187"
+H_hgb,CP,50,16,0.18,l2_regularization=0.0018469622232007534; learning_rate=0.07070563380273634; max_iter=327.0; max_leaf_nodes=31.0; min_samples_leaf=18.0
+H_hgb,CT,50,13,0.22,l2_regularization=0.0018469622232007534; learning_rate=0.07070563380273634; max_iter=327.0; max_leaf_nodes=31.0; min_samples_leaf=18.0

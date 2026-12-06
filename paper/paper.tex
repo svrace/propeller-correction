@@ -1,0 +1,232 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\setlist{leftmargin=*,topsep=1pt,itemsep=0pt,parsep=0pt}
+\newcommand{\repourl}{\url{https://github.com/svrace/propeller-correction}}
+\input{tables/numbers.tex}
+
+\begin{document}
+
+\title{How Wrong Are Published Propeller Data?\\ Quantifying and Correcting Manufacturer Predictions for Small-UAV Propellers\thanks{Term project, AIE683 Machine Learning, Hacettepe University, Fall 2026.}\\[2pt]
+\normalsize Target venue: International Conference on Unmanned Aircraft Systems (ICUAS)}
+
+\author{\IEEEauthorblockN{Muhammed Emin Aldemir}
+\IEEEauthorblockA{Hacettepe University, Student ID: N25220727}
+\and
+\IEEEauthorblockN{Eren Aras Ayd{\i}n}
+\IEEEauthorblockA{Hacettepe University, Student ID: N25123269}}
+
+\maketitle
+
+\begin{abstract}
+Wind-tunnel data for the propellers of small unmanned aerial vehicles are scarce. APC publishes performance tables for its whole catalog, but it computes them with vortex theory instead of measuring them. We paired APC's current tables with 8{,}885 wind-tunnel points for 76 APC propellers from the University of Illinois at Urbana-Champaign database. For a typical propeller, APC's thrust coefficient is off by \R{rq1-nrmseCT}\% and its power coefficient by \R{rq1-nrmseCP}\% (median normalized RMSE), about \R{rq1-noiseratioCT} times the scatter between repeated test runs. The error depends strongly on Reynolds number: APC over-predicts thrust below a blade Reynolds number of 50{,}000 and under-predicts it above 100{,}000. Its trend with advance ratio differs between propeller families. In cruise, where thrust is small, the median thrust error is \R{rq1-band-cruise-bandCT}\% of the measured thrust. We tested corrections with cross-validation that never trains on the propeller being predicted and gives every tuned model the same tuning budget. A hybrid model that uses gradient boosting to learn only APC's error reduces the errors to \R{G-hyb-CT}\% and \R{G-hyb-CP}\%, and the efficiency error from \R{G-apc-eta} to \R{G-hyb-eta}. Under two paired statistical tests it is significantly better than every baseline (linear and Reynolds-number corrections, a refitted empirical model and purely data-driven models), except for the power error of a multilayer perceptron. On a propeller family not seen in training, the purely data-driven models fail, while the Reynolds-number correction and the hybrid, which both start from APC's tables, remain better than APC for thrust and power. For efficiency, no learned model yet beats APC on an unseen family.
+\end{abstract}
+
+\section{Introduction}
+
+In cruise, an electric unmanned aerial vehicle (UAV) needs shaft power equal to drag times airspeed divided by propeller efficiency. A 10\% error in efficiency therefore becomes a $\approx$10\% error in predicted endurance, and designers of small UAVs need reliable thrust and power data for the propellers they compare. APC publishes thrust, power and efficiency tables for every production propeller~\cite{apc_method}, and its Thin Electric propellers are identified as the most commonly used commercial off-the-shelf type~\cite{dantsker2022}. These tables are computed with vortex theory and airfoil data, not measured. APC advises that they are most useful \emph{on a comparative basis}, and it revised its code in 2022 to improve accuracy over a wider Reynolds-number range~\cite{apc_method}. Measurements are scarce: APC's current release contains files for 443 propellers~\cite{apc_files}, but the wind-tunnel database of the University of Illinois at Urbana-Champaign (UIUC) has data for only 83 of them~\cite{uiucdb}, measured in three test campaigns~\cite{brandt2011,deters2014,dantsker2022}. Physics-based predictions such as APC's are also difficult at the low Reynolds numbers of small propellers. Standard blade-element momentum theory deviated from measured efficiency by up to 30\%~\cite{macneill2017}. A computational fluid dynamics (CFD) study of an APC Slow Flyer missed the measured thrust by up to 46\% at high advance ratio $J = V/(nD)$~\cite{kutty2017}.
+
+We ask three research questions (RQs):
+\begin{itemize}
+\item \textbf{RQ1 (empirical finding).} How large and how systematic are the errors of APC's tables compared with UIUC measurements, and how do they vary with Reynolds number, $J$ and propeller family? \emph{Hypothesis 1 (H1):} the errors exceed the measurement noise and vary systematically with Reynolds number and $J$.
+\item \textbf{RQ2 (correction).} Can a hybrid model that learns only the error (residual) of APC's tables correct them for propellers not seen in training? Does it outperform (a)~APC as published, (b)~simple linear corrections and (c)~a purely data-driven model without APC's tables, also for an unseen propeller family and for diameters beyond the training range? \emph{H2:} it beats (a) and (c); whether it beats (b) is open.
+\item \textbf{RQ3 (calibration).} Does a low-cost static ($J{=}0$) thrust-stand test improve the correction for a propeller without wind-tunnel data, and how does the benefit change with $J$? \emph{H3:} it helps mainly at low $J$, close to the static condition. It also helps more for thrust and power than for efficiency, as static data did for an empirical model~\cite{kedarisetty2023}.
+\end{itemize}
+
+\noindent\textbf{Contributions.} (i)~A reproducible pairing of all 76 APC propellers that can be matched between the UIUC database and APC's current files (8{,}885 measured points), with a measurement-noise floor from repeated runs. (ii)~A measurement of APC's errors (RQ1): a median per-propeller error of \R{rq1-nrmseCT}\% in $C_T$ and \R{rq1-nrmseCP}\% in $C_P$, about \R{rq1-noiseratioCT} times the measurement scatter, driven mainly by Reynolds number and with trends in $J$ that differ by family. (iii)~A comparison of baselines B0--B4 and a hybrid residual model (RQ2) without data leakage and with equal tuning budgets, using two paired tests on the reported metrics; every number is traced to an MLflow run. RQ3 and the full hybrid study follow (Section~\ref{sec:plan}).
+
+\section{Related Work}
+
+\emph{Measurements.} UIUC's first campaign, at Reynolds numbers of 50{,}000--100{,}000, found significant Reynolds-number effects~\cite{brandt2011}. A later campaign reported efficiency gains of around 10\% for some propellers as Reynolds number increased~\cite{deters2014}, and a third added 17 APC Thin Electric propellers of 12--21\,in~\cite{dantsker2022}. \emph{Physics models.} MacNeill and Verstraete extended blade-element momentum theory with low-Reynolds-number airfoil data and stall-delay models and brought efficiency predictions within 5\%~\cite{macneill2017}. Kutty and Rajendran compared CFD of an APC propeller with UIUC data~\cite{kutty2017}. \emph{Data-driven models.} Kedarisetty and Manathara fitted polynomials in $J$ to the thrust and power coefficients of 170 UIUC propellers, with the polynomial coefficients set by the pitch ratio, and predicted 40 held-out propellers. Adding measured static coefficients improved their thrust and power predictions but not efficiency~\cite{kedarisetty2023}. dos Santos and Gamboa fitted regression models to UIUC data for the APC Thin Electric family; for propellers tested at another university the models were not very accurate, which the authors attributed to geometry differences~\cite{dossantos2020}. A 2026 thesis applied XGBoost to UIUC data~\cite{pampori2026}. \emph{Methodology.} Theory-guided data science builds hybrid models that use the outputs of a physical model as inputs or learn its discrepancy~\cite{karpatne2017}. Cross-validation that ignores dependence in the data underestimates prediction error, so grouped (blocked) splits are recommended~\cite{roberts2017}. Leakage is a major source of irreproducible results in machine-learning-based science~\cite{kapoor2023}, and tree ensembles remain strong on tabular data~\cite{grinsztajn2022}.
+
+\emph{Closest works and gap.} The closest works are \cite{kedarisetty2023} (an empirical model tested on held-out propellers), \cite{dossantos2020} (a data-driven model that transferred poorly to another data source) and \cite{macneill2017} (an improved physics model). To our knowledge, no study quantifies the error of a manufacturer's published tables across all matched propellers, or corrects it for propellers never seen in training. Static data have improved an empirical model~\cite{kedarisetty2023}; to our knowledge, they have not been used to correct manufacturer data.
+
+\section{Data}\label{sec:data}
+
+\emph{Measured.} We use the UIUC Propeller Database~\cite{uiucdb}, Volumes 1, 2 and 4 (tested 2005--2008, 2009--2015 and 2021--2022; Volume 3 has no APC propellers). Each wind-tunnel run gives the thrust coefficient $C_T = T/(\rho n^2 D^4)$, the power coefficient $C_P = P/(\rho n^3 D^5)$ and the efficiency $\eta = J C_T / C_P$ as functions of $J$ at a nominal RPM. Static tests give $C_{T0}$ and $C_{P0}$ over a range of RPM. \emph{Predicted.} APC's performance files (release 2026-02)~\cite{apc_files} give the same coefficients against $J$, in blocks every 1000~RPM. Its geometry files give chord, pitch and thickness along the blade.
+
+\emph{Pairing.} UIUC entries are matched to APC files by model name. Free-flight and carbon-fiber propellers are excluded because their APC names are ambiguous. Table~\ref{tab:data} summarizes the result. We interpolate APC's tables linearly in $J$ within the two RPM blocks around the measured RPM, and then linearly in RPM. Points outside either block's $J$ range are not extrapolated. Unit tests check that the interpolation returns APC's values exactly at the grid points. All evaluations use the 8{,}499 points inside APC's range.
+
+\begin{table}[t]
+\caption{Paired dataset (all counts reproduced by {\upshape\texttt{scripts/01\_build\_dataset.py}}).}\label{tab:data}
+\centering\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+APC propellers with UIUC wind-tunnel data & 83 \\
+Matched to an APC file & 76 \\
+\quad Thin Electric / Sport / Slow Flyer & 34 / 31 / 11 \\
+Diameter range & 4.2--21\,in \\
+Wind-tunnel runs / measured points & 529 / 8{,}885 \\
+Points inside APC's tabulated RPM--$J$ range & 8{,}499 \\
+Propellers with static tests / APC geometry file & 76 / 76 \\
+APC performance-code version of all matched files & v2022-0915 \\
+Repeat-run pairs (same campaign, RPM within 2\%) & 214 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Flow features.} From $J$, RPM and APC's chord at 75\% radius we compute the Reynolds number $Re_{75}$ (with International Standard Atmosphere viscosity) and the helical tip Mach number. Our $Re_{75}$ agrees within $\pm$2.1\% with the value APC prints in its own files. The blade-shape features are the chord-to-radius ratio and blade angle at 25, 50 and 75\% radius, the thickness ratio and solidity at 75\% radius, and the activity factor. For the static-calibration study (RQ3), each run also receives the static $C_{T0}$ and $C_{P0}$ of the same propeller at the same RPM, taken from the static test of the same campaign. Inside the static RPM range we interpolate. For the 57 runs up to 150\,RPM outside that range (about half the spacing of static test points) we use the nearest measured point; no run lies farther out.
+
+\emph{Noise floor.} Of the 214 pairs of runs at nearly the same RPM, \R{noise-pairs} overlap in $J$ by at least 0.05. We interpolate one run onto the other's $J$ points and take the RMS difference divided by $\sqrt{2}$ as the scatter of a single measurement. Its median is \R{noise-CT} in $C_T$ (\R{noise-relCT}\% of the mean) and \R{noise-CP} in $C_P$ (\R{noise-relCP}\%). Repeated runs measure repeatability, not systematic facility bias. For the latter, the UIUC archive contains an Ohio State University comparison of two APC propellers that reports good agreement with UIUC~\cite{uiucdb}.
+
+\section{Method}\label{sec:method}
+
+\emph{Targets.} The models predict $C_T$ and $C_P$ at each measured (RPM, $J$) point. Efficiency is derived as $\hat\eta = J\hat C_T/\hat C_P$ and evaluated only where the measured $C_T \ge 0.01$.
+
+\emph{Baselines.} B0 is APC as published. B1 fits one global line $C = a + b\,C_{\text{APC}}$ per coefficient. B2 is a ridge regression of the residual $\Delta C = C_{\text{meas}} - C_{\text{APC}}$ on $C_{\text{APC}}$, $\log_{10} Re_{75}$ and $J$. B3 is purely data-driven: histogram gradient boosting and a multilayer perceptron (MLP) trained on flow features, catalog geometry (diameter, pitch, $P/D$, family) and blade shape, without any APC input. B4 is the empirical model of Kedarisetty and Manathara~\cite{kedarisetty2023}. It describes $C_T(J)$ as a quadratic and $C_P(J)$ as a cubic polynomial. Four parameters fix each curve: its static value, the advance ratio where it reaches zero, its largest distance from the straight line between these two points, and the advance ratio of that largest distance. These parameters are regressed on the pitch ratio $\beta = p/R$. Model A uses the propeller's measured static coefficients instead of the regressed ones; model B uses only $\beta$. We refit B4 on every training fold instead of using the published coefficients, because these were fitted on UIUC propellers that may be in our test folds.
+
+\emph{Proposed hybrid model.} The hybrid adds a learned correction to APC's prediction: $\hat C = C_{\text{APC}} + f(\mathbf{x})$. The model $f$ (ridge, random forest, gradient boosting or MLP) is trained on $\Delta C$ with all features, including APC's $C_T$, $C_P$ and $\eta$. Learning the discrepancy of a physical model is one of the hybrid strategies of theory-guided data science~\cite{karpatne2017}. It suits tree ensembles. Beyond its training data, a tree ensemble predicts roughly the value it learned at the edge of the data; in a residual model that value is only a correction, so the prediction still follows APC's curve. This draft uses gradient boosting as $f$, with the same search space and tuning budget as B3, so that the comparison shows the value of starting from APC's table. The other learners follow (Section~\ref{sec:plan}).
+
+\emph{Leakage-free validation.} The aim is to predict new propellers, so every split keeps all runs of a propeller together~\cite{roberts2017}. We use three schemes: (1)~five-fold GroupKFold over propellers, repeated ten times with different shuffles (50 splits); (2)~leave-one-family-out (LOFO); (3)~a diameter split that trains on the 66 propellers of at most 14\,in and tests on the 10 of at least 16\,in. Point-wise five-fold cross-validation, which puts points of the same propeller in both the training and the test set, is run once, only to show how optimistic it is~\cite{kapoor2023}.
+
+\emph{Tuning.} Hyperparameters are tuned only inside each training fold. Every tuned model (B2, B3 and the hybrid) gets the same budget: a random search~\cite{bergstra2012} over 20 candidate settings, each scored by three-fold cross-validation grouped by propeller. The tuning score is the mean NRMSE over the validation propellers, so each propeller counts once and on the same scale as the final metric. A pooled RMSE over all points would instead weight propellers by their number of points (61--201) and by the size of their coefficients. We do not use the built-in early stopping of scikit-learn, because it holds out random points of the training propellers; instead, the training length is tuned (the number of boosting iterations and the MLP's stopping tolerance). All preprocessing sits inside scikit-learn pipelines~\cite{sklearn}.
+
+\emph{Metrics.} For each held-out propeller we compute the root-mean-square error (RMSE) of $C_T$, $C_P$ and $\eta$, and the normalized RMSE (NRMSE), which divides the RMSE by the propeller's mean measured value. We report the median over the 76 propellers, each averaged over the repeats. We also report errors in three bands of $J/(P/D)$: low ($<0.45$), mid ($0.45$--$0.75$) and cruise ($\ge 0.75$); measured peak efficiency lies at a median $J/(P/D)$ of 0.82. Band errors are given in absolute terms and relative to the propeller's overall mean, which is the denominator of the main NRMSE. Dividing instead by each band's own mean would inflate the error wherever the coefficient itself is small, as in cruise.
+
+\emph{Statistics.} Both tests use the metric shown in the tables. The primary test is the paired Wilcoxon signed-rank test across propellers~\cite{demsar2006}; it asks whether a model is better on a typical propeller. The secondary test is the corrected resampled $t$-test over the 50 grouped folds~\cite{nadeau2003}; it asks whether the advantage would hold for a different sample of training propellers. Because it widens the variance to allow for the overlap between training sets, it is the more conservative test. Each test is Holm-corrected within a family of comparisons: all models against B0 for one target, or the hybrid against the six baselines. In the text, ``significant under both tests'' means that both corrected tests give $p<0.05$.
+
+\section{Experimental Setup}
+
+The code is written in Python 3.13 with scikit-learn 1.9, pandas and SciPy, and all package versions are locked in \texttt{uv.lock}. The random seed is 0 throughout. Every evaluation is an MLflow~\cite{mlflow} run tagged with the git commit, a flag for uncommitted changes, a fingerprint of the data and the validation scheme. Each run stores the search space, the hyperparameters chosen in every split, the fold scores and the per-propeller errors. The tables, figures and every result number in the text are generated from these runs; their IDs are listed in \texttt{results/mlflow\_runs.csv}. The search spaces are (log-uniform unless stated): ridge $\alpha \in [10^{-3}, 10^{3}]$; gradient boosting with learning rate $[0.02, 0.3]$, 100--600 iterations, 8--48 leaves, 5--80 samples per leaf and L2 penalty $[10^{-4}, 10]$; MLP with hidden layers $(32,32)$, $(64,64)$, $(128,64)$, $(128,128)$ or $(64,64,64)$, L2 penalty $[10^{-6}, 10^{-1}]$, learning rate $[3\times10^{-4}, 3\times10^{-3}]$, batch size 64, 128 or 256, stopping tolerance $[10^{-5}, 10^{-3}]$ and at most 600 epochs, with standardized inputs and target. The grouped evaluation takes about \R{runtime-G-h}~hours on two CPU cores. Every split is saved as it finishes, so an interrupted run can resume.
+
+\section{Results}\label{sec:results}
+
+\subsection{RQ1: How wrong are APC's tables?}
+
+Across the 76 propellers, APC's median error is \R{rq1-nrmseCT}\% of the measured thrust coefficient and \R{rq1-nrmseCP}\% of the power coefficient (95\% bootstrap intervals over propellers: \R{rq1-nrmseCT-lo}--\R{rq1-nrmseCT-hi}\% and \R{rq1-nrmseCP-lo}--\R{rq1-nrmseCP-hi}\%). In absolute terms this is \R{rq1-rmseCT} in $C_T$ and \R{rq1-rmseCP} in $C_P$, about \R{rq1-noiseratioCT} times the noise floor. The error is not a constant offset. The median signed bias is \R{rq1-nbiasCT}\% for $C_T$ and \R{rq1-nbiasCP}\% for $C_P$, and both intervals include zero, because the sign of the error changes with Reynolds number and family.
+
+\emph{Reynolds number.} The error is strongly correlated with $Re_{75}$: Spearman $\rho = \R{rq1-rhoReCT}$ for $C_T$ (interval \R{rq1-rhoReCT-lo} to \R{rq1-rhoReCT-hi}) and \R{rq1-rhoReCP} for $C_P$, with intervals from a bootstrap over propellers. The median thrust bias is \R{rq1-relt50-nbiasCT}\% below $Re_{75} = 50{,}000$ and \R{rq1-regt100-nbiasCT}\% above 100{,}000; for power it is \R{rq1-relt50-nbiasCP}\% and \R{rq1-regt100-nbiasCP}\%. In other words, APC over-predicts the thrust and power of small, slow blades and under-predicts those of large, fast ones.
+
+\emph{Advance ratio.} $J$ has no common effect. Pooled over all propellers, APC's thrust error is uncorrelated with $J/(P/D)$ ($\rho = \R{rq1-rhoJCT}$, interval \R{rq1-rhoJCT-lo} to \R{rq1-rhoJCT-hi}), because the families' trends go in opposite directions (Slow Flyer \R{rq1-rhoJCT-sf}, Sport \R{rq1-rhoJCT-sp}, Thin Electric \R{rq1-rhoJCT-te}; Fig.~\ref{fig:jrel}). For Thin Electric propellers the thrust bias moves from \R{rq1-fam-te-low-nbiasCT}\% of the propeller's mean at low $J$ to \R{rq1-fam-te-cruise-nbiasCT}\% in cruise. For Slow Flyers it falls from \R{rq1-fam-sf-low-nbiasCT}\% to \R{rq1-fam-sf-cruise-nbiasCT}\%. For power, the pooled correlation with $J/(P/D)$ is weak ($\rho = \R{rq1-rhoJCP}$, interval \R{rq1-rhoJCP-lo} to \R{rq1-rhoJCP-hi}).
+
+\emph{Cruise.} Whether the error is ``largest in cruise'' depends on how it is measured (Table~\ref{tab:rq1bands}). Mean thrust is \R{rq1-band-ratio-meanCT} times smaller in cruise than in the low-$J$ band. In absolute terms, APC's thrust error is smallest in cruise (\R{rq1-band-cruise-rmseCT} versus \R{rq1-band-low-rmseCT} at low $J$), and so is its share of the propeller's mean (\R{rq1-band-cruise-propCT}\% versus \R{rq1-band-low-propCT}\%). Relative to the small cruise thrust itself, however, it is the largest (\R{rq1-band-cruise-bandCT}\%), and it is mostly an over-prediction (\R{rq1-band-cruise-nbiasbandCT}\% of the band's mean). This relative view is the one that matters at a cruise operating point, where thrust must equal drag: a design based on APC's table expects more thrust at that $J$ than the propeller delivers. The power error grows toward cruise on every scale (from \R{rq1-band-low-propCP}\% to \R{rq1-band-cruise-propCP}\% of the propeller's mean).
+
+\begin{table}[t]
+\caption{APC's error in three $J/(P/D)$ bands (low $<0.45$, mid $0.45$--$0.75$, cruise $\ge 0.75$), median over the 76 propellers. The band's own mean thrust shrinks toward cruise; the propeller's overall mean is the fixed denominator of the main NRMSE.}\label{tab:rq1bands}
+\centering\footnotesize
+\input{tables/rq1_bands.tex}
+\end{table}
+
+\emph{Static and peak values.} At $J = 0$, APC's static thrust error is \R{rq1-static-CT0}\% (interval \R{rq1-static-CT0-lo} to \R{rq1-static-CT0-hi}\%) and its static power error is \R{rq1-static-CP0}\% (\R{rq1-static-CP0-lo} to \R{rq1-static-CP0-hi}\%). A static test therefore reveals much of APC's error, which motivates RQ3. Peak efficiency is affected less, because over-predicted thrust and power partly cancel in $\eta$. Over the \R{rq1-peak-n} runs with a clear efficiency peak, APC's $\eta_{max}$ is off by a median \R{rq1-peak}\% (\R{rq1-peak-lo} to \R{rq1-peak-hi}\%). The error is larger for Sport propellers (\R{rq1-peak-sp}\%, with \R{rq1-peak-sp-share}\% of them over-predicted) and has the opposite sign for Thin Electric propellers (\R{rq1-peak-te}\%; Fig.~\ref{fig:peak}).
+
+H1 is supported: the errors exceed the noise floor and depend strongly on Reynolds number. The dependence on $J$ holds only within each family, with opposite trends between families. Campaign and Reynolds number are confounded, because Volume~4 holds the large, high-$Re$ propellers; we therefore cannot yet separate the Reynolds effect from a possible change in APC's propellers between test campaigns.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{rq1_error_vs_jrel.pdf}
+\caption{APC's error versus $J/(P/D)$, as a percentage of each propeller's mean measured value (lines: median per bin; bands: interquartile range).}\label{fig:jrel}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\columnwidth]{rq1_peak_eta.pdf}
+\caption{Peak efficiency per propeller: APC versus measured (median over the runs with a clear efficiency peak). Points above the line are over-predicted by APC.}\label{fig:peak}
+\end{figure}
+
+\begin{table*}[t]
+\caption{Median per-propeller error under three leakage-free validation schemes: NRMSE in \% for $C_T$ and $C_P$, RMSE for $\eta$ (lower is better). Grouped CV, against B0: $^*$/$^\times$ significantly better/worse under both tests (Wilcoxon across propellers and corrected resampled $t$-test over folds, each Holm-corrected, $p<0.05$); $^{(*)}$/$^{(\times)}$ under the Wilcoxon test only. Bold: best in the column; underlined: best baseline. LOFO and diameter-split values are descriptive. Every entry traces to an MLflow run ({\upshape\texttt{results/mlflow\_runs.csv}}).}\label{tab:baselines}
+\centering\footnotesize
+\input{tables/baselines.tex}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{baselines_box.pdf}
+\caption{Per-propeller errors under grouped 10$\times$5 cross-validation, each averaged over repeats (boxes: interquartile range; whiskers: 1.5 times the interquartile range; outliers hidden; dashed line: APC's median).}\label{fig:box}
+\end{figure*}
+
+%RQ2-START
+\subsection{RQ2: Corrections under leakage-free validation}
+
+Table~\ref{tab:baselines} summarizes all models, and Fig.~\ref{fig:box} shows the per-propeller errors under grouped cross-validation.
+
+\emph{Simple and empirical corrections.} A global line (B1) changes no error significantly. The Reynolds ridge (B2) cuts the thrust and power errors to \R{G-ridge-CT}\% and \R{G-ridge-CP}\% (significant under both tests). Its efficiency error, however, rises from \R{G-apc-eta} to \R{G-ridge-eta}. This rise is significant across propellers (\R{st-ridge-eta-wp}) but not under the corrected $t$-test (\R{st-ridge-eta-tp}), and B2 beats APC on efficiency for only \R{st-ridge-eta-share}\% of the propellers. The reason is that APC's thrust and power errors partly cancel in $\eta = J C_T/C_P$; correcting each coefficient on its own removes this cancellation. The refitted Kedarisetty--Manathara model does not improve on APC: its thrust error is lower, but not significantly (B4-B: \R{G-kmB-CT}\%), and its power error is significantly higher (\R{G-kmB-CP}\%). Adding the measured static coefficients (B4-A) lowers its thrust error to \R{G-kmA-CT}\%, but its efficiency error gets worse (\R{G-kmA-eta}). The original study likewise found no efficiency gain from static data~\cite{kedarisetty2023}.
+
+\emph{Data-driven models.} The B3 models never see APC's tables. They halve APC's thrust error (\R{G-hgb-CT}\% for gradient boosting, \R{G-mlp-CT}\% for the MLP) and lower its power error (\R{G-hgb-CP}\%, \R{G-mlp-CP}\%), significantly under both tests, but they do not improve efficiency significantly (\R{G-hgb-eta} and \R{G-mlp-eta}).
+
+\emph{Hybrid.} APC plus a gradient-boosted correction is the best model for all three targets: \R{G-hyb-CT}\% for $C_T$, \R{G-hyb-CP}\% for $C_P$ and \R{G-hyb-eta} for $\eta$, all significantly better than APC under both tests. It improves on APC for \R{st-hyb-CT-share}\%, \R{st-hyb-CP-share}\% and \R{st-hyb-eta-share}\% of the propellers. It is also significantly better than each of the six baselines under both tests (Holm-corrected over six comparisons per target), with one exception: for the MLP's power error, neither test finds a difference (\R{hy-mlp-CP-wp} across propellers, \R{hy-mlp-CP-tp} corrected). The comparison with B3 gradient boosting, which has the same model class, search space and budget but no APC table, shows the value of the table itself. The differences are significant under both tests for thrust (\R{hy-hgb-CT-wp} across propellers, \R{hy-hgb-CT-tp} corrected), power (\R{hy-hgb-CP-wp}, \R{hy-hgb-CP-tp}) and efficiency (\R{hy-hgb-eta-wp}, \R{hy-hgb-eta-tp}). Across the $J$ bands (Table~\ref{tab:bands}), the hybrid's thrust error stays between \R{band-hyb-low-CT}\% and \R{band-hyb-mid-CT}\% of the propeller's mean. It is the only model that lowers APC's efficiency error in cruise (\R{band-hyb-cruise-eta} versus \R{band-apc-cruise-eta}); B2 and both B3 models make it worse there (\R{band-ridge-cruise-eta}, \R{band-hgb-cruise-eta} and \R{band-mlp-cruise-eta}). Fig.~\ref{fig:examples} shows held-out predictions for a typical Thin Electric and a typical Sport propeller.
+
+\begin{table}[t]
+\caption{Error by $J/(P/D)$ band under grouped cross-validation (median over propellers): $C_T$ and $C_P$ RMSE in \% of the propeller's overall mean, and $\eta$ RMSE.}\label{tab:bands}
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\input{tables/bands.tex}
+\end{table}
+
+\emph{Unseen family and larger propellers.} On an unseen family (LOFO), models with and without APC's table behave very differently. The purely data-driven models become worse than APC (B3 gradient boosting: \R{L-hgb-CP}\% in $C_P$; MLP: \R{L-mlp-CT}\% in $C_T$ and an efficiency RMSE of \R{L-mlp-eta}). The Reynolds ridge and the hybrid, which both correct APC's table, stay better than APC for thrust and power (B2: \R{L-ridge-CT}\% and \R{L-ridge-CP}\%; hybrid: \R{L-hyb-CT}\% and \R{L-hyb-CP}\%). The global line (B1) stays close to APC (\R{L-lin-CT}\% and \R{L-lin-CP}\%). For efficiency on an unseen family, no learned model beats APC (\R{L-apc-eta}); the best is B1 (\R{L-lin-eta}), and the hybrid reaches \R{L-hyb-eta}. In the diameter split (10 propellers of at least 16\,in; descriptive only), B3 gradient boosting and the hybrid reduce APC's thrust error from \R{D-apc-CT}\% to \R{D-hgb-CT}\% and \R{D-hyb-CT}\%. B2 has the lowest power error (\R{D-ridge-CP}\%), APC remains the most accurate for efficiency (\R{D-apc-eta}), and the MLP extrapolates poorly (thrust \R{D-mlp-CT}\%, efficiency RMSE \R{D-mlp-eta}).
+
+\emph{Validation and tuning.} Point-wise random cross-validation would have reported NRMSE of \R{opt-hgb-random-CT}\% ($C_T$) and \R{opt-hgb-random-CP}\% ($C_P$) for B3 gradient boosting, and \R{opt-hyb-random-CT}\% and \R{opt-hyb-random-CP}\% for the hybrid: three to five times lower than the grouped estimates. With neighbouring points of the same propeller in the training set, the models recognize propellers instead of predicting new ones. The tuning was stable for B3 gradient boosting: the same setting won in \R{tune-hgb-CT-top}\% of the \R{G-splits} splits for $C_T$ and in \R{tune-hgb-CP-top}\% for $C_P$. For the hybrid it was not (\R{tune-hyb-CT-distinct} and \R{tune-hyb-CP-distinct} different settings; the most frequent won in \R{tune-hyb-CT-top}\% and \R{tune-hyb-CP-top}\% of the splits), which suggests that several settings fit APC's residual about equally well.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{examples_ct.pdf}
+\caption{Held-out thrust predictions (first repeat of grouped CV) for the Thin Electric and Sport propellers whose APC error is closest to their family median.}\label{fig:examples}
+\end{figure}
+
+H2 is supported under grouped validation. The hybrid is significantly better than APC (a), the simple corrections (b) and the data-driven models (c) under both tests and for all three targets, except for the MLP's power error. On an unseen family it beats APC for thrust and power, but not for efficiency.
+%RQ2-END
+
+\section{Discussion and Limitations}\label{sec:discussion}
+
+%DISCUSSION-START
+\emph{What the results say.} Comparing models with and without APC's table suggests that the table carries information that the data alone do not provide. Within the training families, models with and without APC's table both do well. On an unseen family, only B2 and the hybrid, which correct APC's table, stay better than APC for thrust and power. The hybrid also beats gradient boosting of the same class, search space and budget on every target. For larger propellers the evidence is weaker (10 propellers): there, gradient boosting without APC does as well as the hybrid for thrust and power. Efficiency is the hardest target. Correcting $C_T$ and $C_P$ separately tends to break the partial cancellation of APC's errors (B2, B3). The hybrid, which also sees APC's coefficients and efficiency as inputs, improves efficiency within the training families, at low $J$ and in cruise, but not on an unseen family, where APC remains the most accurate. A correction that keeps $C_T$ and $C_P$ consistent with each other is therefore the main open problem. For a designer, APC's tables are a reasonable first estimate: the median error is 13--17\%, mostly from Reynolds-number effects, and the tables are most reliable for efficiency. For small, slow propellers, APC over-predicts both thrust and power, so a correction is worthwhile there. A static test shows at least how far APC is off at $J = 0$.
+%DISCUSSION-END
+
+\emph{Limitations.} All 76 propellers come from one manufacturer and were measured in one facility, so transfer to other manufacturers, or to data from other wind tunnels, is untested. Repeated runs measure repeatability, not facility bias. Campaign and Reynolds number are confounded, because Volume~4 holds the large, high-$Re$ propellers. The extrapolation tests are small, with 10 test propellers in the diameter split and three folds in LOFO, so we treat both as descriptive. The blade-shape features need APC's geometry files, which few other manufacturers publish. The propellers come from one catalog rather than from a random sample of all propellers, and the corrected $t$-test is an approximation; with 76 propellers, small differences cannot be established reliably. Finally, Reynolds numbers use standard-atmosphere air viscosity, which keeps them consistent across tests but not exact for each test day.
+
+\section{Work in Progress}\label{sec:plan}
+
+This draft will be extended with:
+\begin{itemize}
+\item \textbf{Hybrid study (RQ2):} ridge, random-forest and MLP residual learners under the same budget; a correction that keeps $\eta$ consistent (for example, by learning $C_T$ and $\eta$ jointly); and the share of physically consistent curves ($0 \le \eta < 1$).
+\item \textbf{Ablations:} without APC inputs (equivalent to B3), without blade geometry, without Reynolds and Mach features, and with a monotonic constraint in $J$ for gradient boosting on $C_T$.
+\item \textbf{Static-test calibration (RQ3):} the held-out propeller's measured $C_{T0}$ and $C_{P0}$ at its RPM (Section~\ref{sec:data}) as hybrid features, with the gains reported per coefficient and $J$ band and compared with B4-A.
+\item \textbf{Interpretation:} permutation importance and Shapley additive explanations~\cite{lundberg2017} on the residual model, to locate where APC fails.
+\item \textbf{Robustness:} a Reynolds-matched comparison of Volumes~1 and~4, to test for changes in APC's propellers between campaigns; the relative shaft-power error at a reference cruise condition; and tuning with inner leave-one-family-out folds for the LOFO scheme.
+\end{itemize}
+
+\section{Conclusion}
+
+%CONCLUSION-START
+APC's published tables err by a median \R{rq1-nrmseCT}\% in thrust and \R{rq1-nrmseCP}\% in power on 76 propellers, about \R{rq1-noiseratioCT} times the measurement scatter. The error is driven mainly by Reynolds number, and its trend with advance ratio differs by propeller family. Relative to the small cruise thrust, the thrust error is largest in cruise. Under cross-validation grouped by propeller and with equal tuning budgets, a hybrid model that learns APC's residual with gradient boosting reduces the errors to \R{G-hyb-CT}\% and \R{G-hyb-CP}\%, and the efficiency RMSE from \R{G-apc-eta} to \R{G-hyb-eta}. It is significantly better than APC and every baseline under both tests, except for the power error of the MLP. On an unseen family, the Reynolds ridge and the hybrid stay better than APC for thrust and power, while purely data-driven models fail; for efficiency, no learned model yet beats APC there. Static-test calibration and an efficiency-consistent correction are the next steps.
+%CONCLUSION-END
+
+\section*{Code Availability}
+The code, tests, learning guide and MLflow run export are at \repourl{} (run IDs in \texttt{results/mlflow\_runs.csv}). The raw data are not redistributed; the README lists the three archives to download.
+
+\medskip
+\noindent\textbf{AI-use statement.} Claude Opus 5.5 (Anthropic) was used to write and test the data-pairing and evaluation code, run the experiments, draft and edit this paper, and check its references against their sources. The authors reviewed the code, the results and the text, checked every reference against its source and take full responsibility for all content.
+
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{apc_method} APC Propellers, ``Engineering design process used to develop APC propellers.'' [Online]. Available: \url{https://www.apcprop.com/?p=231} (accessed Oct.~29, 2026).
+\bibitem{dantsker2022} O.~D. Dantsker, M. Caccamo, R.~W. Deters, and M.~S. Selig, ``Performance testing of APC electric fixed-blade UAV propellers,'' in \emph{AIAA AVIATION 2022 Forum}, Chicago, IL, USA, Jun. 2022, AIAA Paper 2022-4020, doi: 10.2514/6.2022-4020.
+\bibitem{apc_files} APC Propellers, ``File downloads: propeller performance data (PERFILES\_WEB-202602) and geometry data (PE0-FILES\_WEB-202602).'' [Online]. Available: \url{https://www.apcprop.com/technical-information/file-downloads} (accessed Oct.~29, 2026).
+\bibitem{uiucdb} J.~B. Brandt, R.~W. Deters, G.~K. Ananda, O.~D. Dantsker, and M.~S. Selig, \emph{UIUC Propeller Database, Vols.~1--4}, Univ. of Illinois at Urbana-Champaign. [Online]. Available: \url{https://m-selig.ae.illinois.edu/props/propDB.html} (accessed Oct.~29, 2026).
+\bibitem{brandt2011} J.~B. Brandt and M.~S. Selig, ``Propeller performance data at low Reynolds numbers,'' in \emph{49th AIAA Aerospace Sciences Meeting}, Orlando, FL, USA, Jan. 2011, AIAA Paper 2011-1255.
+\bibitem{deters2014} R.~W. Deters, G.~K. Ananda, and M.~S. Selig, ``Reynolds number effects on the performance of small-scale propellers,'' in \emph{32nd AIAA Applied Aerodynamics Conf.}, Atlanta, GA, USA, Jun. 2014, AIAA Paper 2014-2151.
+\bibitem{macneill2017} R.~MacNeill and D.~Verstraete, ``Blade element momentum theory extended to model low Reynolds number propeller performance,'' \emph{The Aeronautical Journal}, vol.~121, no.~1240, pp.~835--857, 2017, doi: 10.1017/aer.2017.32.
+\bibitem{kutty2017} H.~A. Kutty and P.~Rajendran, ``3D CFD simulation and experimental validation of small APC slow flyer propeller blade,'' \emph{Aerospace}, vol.~4, no.~1, Art.~10, 2017, doi: 10.3390/aerospace4010010.
+\bibitem{kedarisetty2023} S.~Kedarisetty and J.~G. Manathara, ``Novel empirical models for estimating aerodynamic coefficients of small UAV propellers,'' \emph{Aerospace Systems}, vol.~6, pp.~457--471, 2023, doi: 10.1007/s42401-023-00203-y.
+\bibitem{dossantos2020} M.~C. dos Santos and P.~V. Gamboa, ``Analytical model for the performance curves of a family of propellers based on wind tunnel tests,'' in \emph{Int. Congr. on Engineering---Engineering for Evolution (ICEUBI2019)}, KnE Engineering, 2020, doi: 10.18502/keg.v5i6.7019.
+\bibitem{pampori2026} A.~Pampori, ``Machine learning-based prediction of aerodynamic coefficients for small-scale UAV propellers,'' M.S. thesis, Dept. Aerosp. Eng., King Fahd Univ. of Petroleum and Minerals, Dhahran, Saudi Arabia, 2026. [Online]. Available: \url{https://eprints.kfupm.edu.sa/id/eprint/144682} (abstract only; full text embargoed until Aug.~2027).
+\bibitem{karpatne2017} A.~Karpatne \emph{et al.}, ``Theory-guided data science: A new paradigm for scientific discovery from data,'' \emph{IEEE Trans. Knowl. Data Eng.}, vol.~29, no.~10, pp.~2318--2331, 2017, doi: 10.1109/TKDE.2017.2720168.
+\bibitem{roberts2017} D.~R. Roberts \emph{et al.}, ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \emph{Ecography}, vol.~40, no.~8, pp.~913--929, 2017, doi: 10.1111/ecog.02881.
+\bibitem{kapoor2023} S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \emph{Patterns}, vol.~4, no.~9, Art.~100804, 2023, doi: 10.1016/j.patter.2023.100804.
+\bibitem{grinsztajn2022} L.~Grinsztajn, E.~Oyallon, and G.~Varoquaux, ``Why do tree-based models still outperform deep learning on typical tabular data?'' in \emph{Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track}, 2022.
+\bibitem{bergstra2012} J.~Bergstra and Y.~Bengio, ``Random search for hyper-parameter optimization,'' \emph{J. Mach. Learn. Res.}, vol.~13, pp.~281--305, 2012.
+\bibitem{sklearn} F.~Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol.~12, pp.~2825--2830, 2011.
+\bibitem{demsar2006} J.~Dem\v{s}ar, ``Statistical comparisons of classifiers over multiple data sets,'' \emph{J. Mach. Learn. Res.}, vol.~7, pp.~1--30, 2006.
+\bibitem{nadeau2003} C.~Nadeau and Y.~Bengio, ``Inference for the generalization error,'' \emph{Machine Learning}, vol.~52, pp.~239--281, 2003, doi: 10.1023/A:1024068626366.
+\bibitem{mlflow} M.~Zaharia \emph{et al.}, ``Accelerating the machine learning lifecycle with MLflow,'' \emph{IEEE Data Eng. Bull.}, vol.~41, no.~4, pp.~39--45, 2018.
+\bibitem{lundberg2017} S.~M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{Advances in Neural Information Processing Systems (NIPS)}, 2017, pp.~4765--4774.
+\end{thebibliography}
+
+\end{document}

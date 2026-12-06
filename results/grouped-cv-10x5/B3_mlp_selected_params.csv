@@ -1,0 +1,601 @@
+repeat,fold,holdout,target,name,value
+0,0,,CT,alpha,0.06581332043291807
+0,0,,CT,batch_size,256
+0,0,,CT,hidden_layer_sizes,"(64, 64)"
+0,0,,CT,learning_rate_init,0.0018571470500322541
+0,0,,CT,tol,0.00011423254155608379
+0,0,,CT,inner_nrmse,0.1077862998591776
+0,0,,CP,alpha,0.06581332043291807
+0,0,,CP,batch_size,256
+0,0,,CP,hidden_layer_sizes,"(64, 64)"
+0,0,,CP,learning_rate_init,0.0018571470500322541
+0,0,,CP,tol,0.00011423254155608379
+0,0,,CP,inner_nrmse,0.09235085169054064
+0,1,,CT,alpha,0.06581332043291807
+0,1,,CT,batch_size,256
+0,1,,CT,hidden_layer_sizes,"(64, 64)"
+0,1,,CT,learning_rate_init,0.0018571470500322541
+0,1,,CT,tol,0.00011423254155608379
+0,1,,CT,inner_nrmse,0.10540738823295148
+0,1,,CP,alpha,0.06581332043291807
+0,1,,CP,batch_size,256
+0,1,,CP,hidden_layer_sizes,"(64, 64)"
+0,1,,CP,learning_rate_init,0.0018571470500322541
+0,1,,CP,tol,0.00011423254155608379
+0,1,,CP,inner_nrmse,0.10063591151473368
+0,2,,CT,alpha,0.07239774053661006
+0,2,,CT,batch_size,256
+0,2,,CT,hidden_layer_sizes,"(128, 64)"
+0,2,,CT,learning_rate_init,0.002843690603329668
+0,2,,CT,tol,0.00016206567392037187
+0,2,,CT,inner_nrmse,0.08074911378641408
+0,2,,CP,alpha,0.06581332043291807
+0,2,,CP,batch_size,256
+0,2,,CP,hidden_layer_sizes,"(64, 64)"
+0,2,,CP,learning_rate_init,0.0018571470500322541
+0,2,,CP,tol,0.00011423254155608379
+0,2,,CP,inner_nrmse,0.08326968996021798
+0,3,,CT,alpha,0.07239774053661006
+0,3,,CT,batch_size,256
+0,3,,CT,hidden_layer_sizes,"(128, 64)"
+0,3,,CT,learning_rate_init,0.002843690603329668
+0,3,,CT,tol,0.00016206567392037187
+0,3,,CT,inner_nrmse,0.09673309440429383
+0,3,,CP,alpha,0.06581332043291807
+0,3,,CP,batch_size,256
+0,3,,CP,hidden_layer_sizes,"(64, 64)"
+0,3,,CP,learning_rate_init,0.0018571470500322541
+0,3,,CP,tol,0.00011423254155608379
+0,3,,CP,inner_nrmse,0.0912676914430498
+0,4,,CT,alpha,0.002156917714305619
+0,4,,CT,batch_size,256
+0,4,,CT,hidden_layer_sizes,"(128, 64)"
+0,4,,CT,learning_rate_init,0.0004036895918892134
+0,4,,CT,tol,4.274218324036843e-05
+0,4,,CT,inner_nrmse,0.11354760685192011
+0,4,,CP,alpha,0.004837164819928399
+0,4,,CP,batch_size,64
+0,4,,CP,hidden_layer_sizes,"(128, 64)"
+0,4,,CP,learning_rate_init,0.00040958064739630377
+0,4,,CP,tol,4.4492008916629506e-05
+0,4,,CP,inner_nrmse,0.10065416414419497
+1,0,,CT,alpha,6.584970818505353e-05
+1,0,,CT,batch_size,128
+1,0,,CT,hidden_layer_sizes,"(128, 64)"
+1,0,,CT,learning_rate_init,0.0008236121944482091
+1,0,,CT,tol,0.0009478675948634674
+1,0,,CT,inner_nrmse,0.101894676750371
+1,0,,CP,alpha,0.07239774053661006
+1,0,,CP,batch_size,256
+1,0,,CP,hidden_layer_sizes,"(128, 64)"
+1,0,,CP,learning_rate_init,0.002843690603329668
+1,0,,CP,tol,0.00016206567392037187
+1,0,,CP,inner_nrmse,0.08977260129080657
+1,1,,CT,alpha,3.2376064287452757e-06
+1,1,,CT,batch_size,64
+1,1,,CT,hidden_layer_sizes,"(128, 128)"
+1,1,,CT,learning_rate_init,0.0029677056423251347
+1,1,,CT,tol,0.0001457809106726706
+1,1,,CT,inner_nrmse,0.09859685876513417
+1,1,,CP,alpha,0.06581332043291807
+1,1,,CP,batch_size,256
+1,1,,CP,hidden_layer_sizes,"(64, 64)"
+1,1,,CP,learning_rate_init,0.0018571470500322541
+1,1,,CP,tol,0.00011423254155608379
+1,1,,CP,inner_nrmse,0.08742342973757183
+1,2,,CT,alpha,0.06581332043291807
+1,2,,CT,batch_size,256
+1,2,,CT,hidden_layer_sizes,"(64, 64)"
+1,2,,CT,learning_rate_init,0.0018571470500322541
+1,2,,CT,tol,0.00011423254155608379
+1,2,,CT,inner_nrmse,0.10388838816664325
+1,2,,CP,alpha,0.06581332043291807
+1,2,,CP,batch_size,256
+1,2,,CP,hidden_layer_sizes,"(64, 64)"
+1,2,,CP,learning_rate_init,0.0018571470500322541
+1,2,,CP,tol,0.00011423254155608379
+1,2,,CP,inner_nrmse,0.09562297387920328
+1,3,,CT,alpha,0.06581332043291807
+1,3,,CT,batch_size,256
+1,3,,CT,hidden_layer_sizes,"(64, 64)"
+1,3,,CT,learning_rate_init,0.0018571470500322541
+1,3,,CT,tol,0.00011423254155608379
+1,3,,CT,inner_nrmse,0.09685594296037002
+1,3,,CP,alpha,0.07239774053661006
+1,3,,CP,batch_size,256
+1,3,,CP,hidden_layer_sizes,"(128, 64)"
+1,3,,CP,learning_rate_init,0.002843690603329668
+1,3,,CP,tol,0.00016206567392037187
+1,3,,CP,inner_nrmse,0.10291645450248521
+1,4,,CT,alpha,0.07239774053661006
+1,4,,CT,batch_size,256
+1,4,,CT,hidden_layer_sizes,"(128, 64)"
+1,4,,CT,learning_rate_init,0.002843690603329668
+1,4,,CT,tol,0.00016206567392037187
+1,4,,CT,inner_nrmse,0.09681767842915918
+1,4,,CP,alpha,0.06581332043291807
+1,4,,CP,batch_size,256
+1,4,,CP,hidden_layer_sizes,"(64, 64)"
+1,4,,CP,learning_rate_init,0.0018571470500322541
+1,4,,CP,tol,0.00011423254155608379
+1,4,,CP,inner_nrmse,0.091285727626584
+2,0,,CT,alpha,3.2376064287452757e-06
+2,0,,CT,batch_size,64
+2,0,,CT,hidden_layer_sizes,"(128, 128)"
+2,0,,CT,learning_rate_init,0.0029677056423251347
+2,0,,CT,tol,0.0001457809106726706
+2,0,,CT,inner_nrmse,0.10364495638287256
+2,0,,CP,alpha,0.06581332043291807
+2,0,,CP,batch_size,256
+2,0,,CP,hidden_layer_sizes,"(64, 64)"
+2,0,,CP,learning_rate_init,0.0018571470500322541
+2,0,,CP,tol,0.00011423254155608379
+2,0,,CP,inner_nrmse,0.08531774948895658
+2,1,,CT,alpha,0.06581332043291807
+2,1,,CT,batch_size,256
+2,1,,CT,hidden_layer_sizes,"(64, 64)"
+2,1,,CT,learning_rate_init,0.0018571470500322541
+2,1,,CT,tol,0.00011423254155608379
+2,1,,CT,inner_nrmse,0.09640176476749052
+2,1,,CP,alpha,0.07239774053661006
+2,1,,CP,batch_size,256
+2,1,,CP,hidden_layer_sizes,"(128, 64)"
+2,1,,CP,learning_rate_init,0.002843690603329668
+2,1,,CP,tol,0.00016206567392037187
+2,1,,CP,inner_nrmse,0.08923188967307161
+2,2,,CT,alpha,6.584970818505353e-05
+2,2,,CT,batch_size,128
+2,2,,CT,hidden_layer_sizes,"(128, 64)"
+2,2,,CT,learning_rate_init,0.0008236121944482091
+2,2,,CT,tol,0.0009478675948634674
+2,2,,CT,inner_nrmse,0.09586867739201659
+2,2,,CP,alpha,0.07239774053661006
+2,2,,CP,batch_size,256
+2,2,,CP,hidden_layer_sizes,"(128, 64)"
+2,2,,CP,learning_rate_init,0.002843690603329668
+2,2,,CP,tol,0.00016206567392037187
+2,2,,CP,inner_nrmse,0.08679803965026507
+2,3,,CT,alpha,0.06581332043291807
+2,3,,CT,batch_size,256
+2,3,,CT,hidden_layer_sizes,"(64, 64)"
+2,3,,CT,learning_rate_init,0.0018571470500322541
+2,3,,CT,tol,0.00011423254155608379
+2,3,,CT,inner_nrmse,0.09649956330892369
+2,3,,CP,alpha,0.004837164819928399
+2,3,,CP,batch_size,64
+2,3,,CP,hidden_layer_sizes,"(128, 64)"
+2,3,,CP,learning_rate_init,0.00040958064739630377
+2,3,,CP,tol,4.4492008916629506e-05
+2,3,,CP,inner_nrmse,0.09392647273118297
+2,4,,CT,alpha,0.07239774053661006
+2,4,,CT,batch_size,256
+2,4,,CT,hidden_layer_sizes,"(128, 64)"
+2,4,,CT,learning_rate_init,0.002843690603329668
+2,4,,CT,tol,0.00016206567392037187
+2,4,,CT,inner_nrmse,0.09993626289124262
+2,4,,CP,alpha,0.07239774053661006
+2,4,,CP,batch_size,256
+2,4,,CP,hidden_layer_sizes,"(128, 64)"
+2,4,,CP,learning_rate_init,0.002843690603329668
+2,4,,CP,tol,0.00016206567392037187
+2,4,,CP,inner_nrmse,0.09497123112648469
+3,0,,CT,alpha,0.07239774053661006
+3,0,,CT,batch_size,256
+3,0,,CT,hidden_layer_sizes,"(128, 64)"
+3,0,,CT,learning_rate_init,0.002843690603329668
+3,0,,CT,tol,0.00016206567392037187
+3,0,,CT,inner_nrmse,0.10342528930269447
+3,0,,CP,alpha,3.2376064287452757e-06
+3,0,,CP,batch_size,64
+3,0,,CP,hidden_layer_sizes,"(128, 128)"
+3,0,,CP,learning_rate_init,0.0029677056423251347
+3,0,,CP,tol,0.0001457809106726706
+3,0,,CP,inner_nrmse,0.09888351344047742
+3,1,,CT,alpha,0.004969559525880709
+3,1,,CT,batch_size,64
+3,1,,CT,hidden_layer_sizes,"(128, 64)"
+3,1,,CT,learning_rate_init,0.0005753448331558708
+3,1,,CT,tol,1.7393745944806976e-05
+3,1,,CT,inner_nrmse,0.10817132954245917
+3,1,,CP,alpha,6.584970818505353e-05
+3,1,,CP,batch_size,128
+3,1,,CP,hidden_layer_sizes,"(128, 64)"
+3,1,,CP,learning_rate_init,0.0008236121944482091
+3,1,,CP,tol,0.0009478675948634674
+3,1,,CP,inner_nrmse,0.0993244699404864
+3,2,,CT,alpha,0.06581332043291807
+3,2,,CT,batch_size,256
+3,2,,CT,hidden_layer_sizes,"(64, 64)"
+3,2,,CT,learning_rate_init,0.0018571470500322541
+3,2,,CT,tol,0.00011423254155608379
+3,2,,CT,inner_nrmse,0.09697457177031016
+3,2,,CP,alpha,0.06581332043291807
+3,2,,CP,batch_size,256
+3,2,,CP,hidden_layer_sizes,"(64, 64)"
+3,2,,CP,learning_rate_init,0.0018571470500322541
+3,2,,CP,tol,0.00011423254155608379
+3,2,,CP,inner_nrmse,0.09229647501091236
+3,3,,CT,alpha,6.584970818505353e-05
+3,3,,CT,batch_size,128
+3,3,,CT,hidden_layer_sizes,"(128, 64)"
+3,3,,CT,learning_rate_init,0.0008236121944482091
+3,3,,CT,tol,0.0009478675948634674
+3,3,,CT,inner_nrmse,0.11246181724067479
+3,3,,CP,alpha,0.06581332043291807
+3,3,,CP,batch_size,256
+3,3,,CP,hidden_layer_sizes,"(64, 64)"
+3,3,,CP,learning_rate_init,0.0018571470500322541
+3,3,,CP,tol,0.00011423254155608379
+3,3,,CP,inner_nrmse,0.09912936488063927
+3,4,,CT,alpha,0.07239774053661006
+3,4,,CT,batch_size,256
+3,4,,CT,hidden_layer_sizes,"(128, 64)"
+3,4,,CT,learning_rate_init,0.002843690603329668
+3,4,,CT,tol,0.00016206567392037187
+3,4,,CT,inner_nrmse,0.11802509685256234
+3,4,,CP,alpha,0.004969559525880709
+3,4,,CP,batch_size,64
+3,4,,CP,hidden_layer_sizes,"(128, 64)"
+3,4,,CP,learning_rate_init,0.0005753448331558708
+3,4,,CP,tol,1.7393745944806976e-05
+3,4,,CP,inner_nrmse,0.08451812464360187
+4,0,,CT,alpha,0.0001313028028065861
+4,0,,CT,batch_size,128
+4,0,,CT,hidden_layer_sizes,"(128, 64)"
+4,0,,CT,learning_rate_init,0.0008216908785704095
+4,0,,CT,tol,0.0006074996073425694
+4,0,,CT,inner_nrmse,0.11494482380232014
+4,0,,CP,alpha,0.07239774053661006
+4,0,,CP,batch_size,256
+4,0,,CP,hidden_layer_sizes,"(128, 64)"
+4,0,,CP,learning_rate_init,0.002843690603329668
+4,0,,CP,tol,0.00016206567392037187
+4,0,,CP,inner_nrmse,0.10616363701249802
+4,1,,CT,alpha,0.06581332043291807
+4,1,,CT,batch_size,256
+4,1,,CT,hidden_layer_sizes,"(64, 64)"
+4,1,,CT,learning_rate_init,0.0018571470500322541
+4,1,,CT,tol,0.00011423254155608379
+4,1,,CT,inner_nrmse,0.11693148642605784
+4,1,,CP,alpha,0.06581332043291807
+4,1,,CP,batch_size,256
+4,1,,CP,hidden_layer_sizes,"(64, 64)"
+4,1,,CP,learning_rate_init,0.0018571470500322541
+4,1,,CP,tol,0.00011423254155608379
+4,1,,CP,inner_nrmse,0.10308155812498966
+4,2,,CT,alpha,0.06581332043291807
+4,2,,CT,batch_size,256
+4,2,,CT,hidden_layer_sizes,"(64, 64)"
+4,2,,CT,learning_rate_init,0.0018571470500322541
+4,2,,CT,tol,0.00011423254155608379
+4,2,,CT,inner_nrmse,0.09876172661668454
+4,2,,CP,alpha,0.06581332043291807
+4,2,,CP,batch_size,256
+4,2,,CP,hidden_layer_sizes,"(64, 64)"
+4,2,,CP,learning_rate_init,0.0018571470500322541
+4,2,,CP,tol,0.00011423254155608379
+4,2,,CP,inner_nrmse,0.08827612910486156
+4,3,,CT,alpha,6.584970818505353e-05
+4,3,,CT,batch_size,128
+4,3,,CT,hidden_layer_sizes,"(128, 64)"
+4,3,,CT,learning_rate_init,0.0008236121944482091
+4,3,,CT,tol,0.0009478675948634674
+4,3,,CT,inner_nrmse,0.0959808310288499
+4,3,,CP,alpha,0.004837164819928399
+4,3,,CP,batch_size,64
+4,3,,CP,hidden_layer_sizes,"(128, 64)"
+4,3,,CP,learning_rate_init,0.00040958064739630377
+4,3,,CP,tol,4.4492008916629506e-05
+4,3,,CP,inner_nrmse,0.09048691739487845
+4,4,,CT,alpha,0.07239774053661006
+4,4,,CT,batch_size,256
+4,4,,CT,hidden_layer_sizes,"(128, 64)"
+4,4,,CT,learning_rate_init,0.002843690603329668
+4,4,,CT,tol,0.00016206567392037187
+4,4,,CT,inner_nrmse,0.0907910397720408
+4,4,,CP,alpha,0.06581332043291807
+4,4,,CP,batch_size,256
+4,4,,CP,hidden_layer_sizes,"(64, 64)"
+4,4,,CP,learning_rate_init,0.0018571470500322541
+4,4,,CP,tol,0.00011423254155608379
+4,4,,CP,inner_nrmse,0.08552938641817091
+5,0,,CT,alpha,0.06581332043291807
+5,0,,CT,batch_size,256
+5,0,,CT,hidden_layer_sizes,"(64, 64)"
+5,0,,CT,learning_rate_init,0.0018571470500322541
+5,0,,CT,tol,0.00011423254155608379
+5,0,,CT,inner_nrmse,0.08150824445253185
+5,0,,CP,alpha,0.06581332043291807
+5,0,,CP,batch_size,256
+5,0,,CP,hidden_layer_sizes,"(64, 64)"
+5,0,,CP,learning_rate_init,0.0018571470500322541
+5,0,,CP,tol,0.00011423254155608379
+5,0,,CP,inner_nrmse,0.07396973816589468
+5,1,,CT,alpha,3.2376064287452757e-06
+5,1,,CT,batch_size,64
+5,1,,CT,hidden_layer_sizes,"(128, 128)"
+5,1,,CT,learning_rate_init,0.0029677056423251347
+5,1,,CT,tol,0.0001457809106726706
+5,1,,CT,inner_nrmse,0.11592947799821385
+5,1,,CP,alpha,0.07239774053661006
+5,1,,CP,batch_size,256
+5,1,,CP,hidden_layer_sizes,"(128, 64)"
+5,1,,CP,learning_rate_init,0.002843690603329668
+5,1,,CP,tol,0.00016206567392037187
+5,1,,CP,inner_nrmse,0.10728335452029246
+5,2,,CT,alpha,0.07239774053661006
+5,2,,CT,batch_size,256
+5,2,,CT,hidden_layer_sizes,"(128, 64)"
+5,2,,CT,learning_rate_init,0.002843690603329668
+5,2,,CT,tol,0.00016206567392037187
+5,2,,CT,inner_nrmse,0.0866344117639304
+5,2,,CP,alpha,0.07239774053661006
+5,2,,CP,batch_size,256
+5,2,,CP,hidden_layer_sizes,"(128, 64)"
+5,2,,CP,learning_rate_init,0.002843690603329668
+5,2,,CP,tol,0.00016206567392037187
+5,2,,CP,inner_nrmse,0.08225944491849038
+5,3,,CT,alpha,0.06581332043291807
+5,3,,CT,batch_size,256
+5,3,,CT,hidden_layer_sizes,"(64, 64)"
+5,3,,CT,learning_rate_init,0.0018571470500322541
+5,3,,CT,tol,0.00011423254155608379
+5,3,,CT,inner_nrmse,0.09503856207003075
+5,3,,CP,alpha,0.07239774053661006
+5,3,,CP,batch_size,256
+5,3,,CP,hidden_layer_sizes,"(128, 64)"
+5,3,,CP,learning_rate_init,0.002843690603329668
+5,3,,CP,tol,0.00016206567392037187
+5,3,,CP,inner_nrmse,0.08589809960238819
+5,4,,CT,alpha,0.002054160315302582
+5,4,,CT,batch_size,256
+5,4,,CT,hidden_layer_sizes,"(32, 32)"
+5,4,,CT,learning_rate_init,0.0012588307708625043
+5,4,,CT,tol,0.0002224944907048734
+5,4,,CT,inner_nrmse,0.11430958818857613
+5,4,,CP,alpha,0.06581332043291807
+5,4,,CP,batch_size,256
+5,4,,CP,hidden_layer_sizes,"(64, 64)"
+5,4,,CP,learning_rate_init,0.0018571470500322541
+5,4,,CP,tol,0.00011423254155608379
+5,4,,CP,inner_nrmse,0.10094362235110198
+6,0,,CT,alpha,0.07239774053661006
+6,0,,CT,batch_size,256
+6,0,,CT,hidden_layer_sizes,"(128, 64)"
+6,0,,CT,learning_rate_init,0.002843690603329668
+6,0,,CT,tol,0.00016206567392037187
+6,0,,CT,inner_nrmse,0.10895922890339456
+6,0,,CP,alpha,0.07239774053661006
+6,0,,CP,batch_size,256
+6,0,,CP,hidden_layer_sizes,"(128, 64)"
+6,0,,CP,learning_rate_init,0.002843690603329668
+6,0,,CP,tol,0.00016206567392037187
+6,0,,CP,inner_nrmse,0.09286649217751525
+6,1,,CT,alpha,0.07239774053661006
+6,1,,CT,batch_size,256
+6,1,,CT,hidden_layer_sizes,"(128, 64)"
+6,1,,CT,learning_rate_init,0.002843690603329668
+6,1,,CT,tol,0.00016206567392037187
+6,1,,CT,inner_nrmse,0.09734430384885372
+6,1,,CP,alpha,0.06581332043291807
+6,1,,CP,batch_size,256
+6,1,,CP,hidden_layer_sizes,"(64, 64)"
+6,1,,CP,learning_rate_init,0.0018571470500322541
+6,1,,CP,tol,0.00011423254155608379
+6,1,,CP,inner_nrmse,0.0896197482075689
+6,2,,CT,alpha,0.06581332043291807
+6,2,,CT,batch_size,256
+6,2,,CT,hidden_layer_sizes,"(64, 64)"
+6,2,,CT,learning_rate_init,0.0018571470500322541
+6,2,,CT,tol,0.00011423254155608379
+6,2,,CT,inner_nrmse,0.0953884840446121
+6,2,,CP,alpha,0.07239774053661006
+6,2,,CP,batch_size,256
+6,2,,CP,hidden_layer_sizes,"(128, 64)"
+6,2,,CP,learning_rate_init,0.002843690603329668
+6,2,,CP,tol,0.00016206567392037187
+6,2,,CP,inner_nrmse,0.08881024091958135
+6,3,,CT,alpha,0.0001313028028065861
+6,3,,CT,batch_size,128
+6,3,,CT,hidden_layer_sizes,"(128, 64)"
+6,3,,CT,learning_rate_init,0.0008216908785704095
+6,3,,CT,tol,0.0006074996073425694
+6,3,,CT,inner_nrmse,0.1116399971015523
+6,3,,CP,alpha,0.06581332043291807
+6,3,,CP,batch_size,256
+6,3,,CP,hidden_layer_sizes,"(64, 64)"
+6,3,,CP,learning_rate_init,0.0018571470500322541
+6,3,,CP,tol,0.00011423254155608379
+6,3,,CP,inner_nrmse,0.10452156151947757
+6,4,,CT,alpha,6.584970818505353e-05
+6,4,,CT,batch_size,128
+6,4,,CT,hidden_layer_sizes,"(128, 64)"
+6,4,,CT,learning_rate_init,0.0008236121944482091
+6,4,,CT,tol,0.0009478675948634674
+6,4,,CT,inner_nrmse,0.11642802747348872
+6,4,,CP,alpha,0.06581332043291807
+6,4,,CP,batch_size,256
+6,4,,CP,hidden_layer_sizes,"(64, 64)"
+6,4,,CP,learning_rate_init,0.0018571470500322541
+6,4,,CP,tol,0.00011423254155608379
+6,4,,CP,inner_nrmse,0.1076640634784205
+7,0,,CT,alpha,0.0001313028028065861
+7,0,,CT,batch_size,128
+7,0,,CT,hidden_layer_sizes,"(128, 64)"
+7,0,,CT,learning_rate_init,0.0008216908785704095
+7,0,,CT,tol,0.0006074996073425694
+7,0,,CT,inner_nrmse,0.10539748667417041
+7,0,,CP,alpha,3.0248301110217265e-05
+7,0,,CP,batch_size,256
+7,0,,CP,hidden_layer_sizes,"(64, 64)"
+7,0,,CP,learning_rate_init,0.0006238848420562799
+7,0,,CP,tol,6.737922153052581e-05
+7,0,,CP,inner_nrmse,0.10410604724451972
+7,1,,CT,alpha,0.07239774053661006
+7,1,,CT,batch_size,256
+7,1,,CT,hidden_layer_sizes,"(128, 64)"
+7,1,,CT,learning_rate_init,0.002843690603329668
+7,1,,CT,tol,0.00016206567392037187
+7,1,,CT,inner_nrmse,0.11067365194452168
+7,1,,CP,alpha,0.06581332043291807
+7,1,,CP,batch_size,256
+7,1,,CP,hidden_layer_sizes,"(64, 64)"
+7,1,,CP,learning_rate_init,0.0018571470500322541
+7,1,,CP,tol,0.00011423254155608379
+7,1,,CP,inner_nrmse,0.1025749908958491
+7,2,,CT,alpha,0.07239774053661006
+7,2,,CT,batch_size,256
+7,2,,CT,hidden_layer_sizes,"(128, 64)"
+7,2,,CT,learning_rate_init,0.002843690603329668
+7,2,,CT,tol,0.00016206567392037187
+7,2,,CT,inner_nrmse,0.08850165963422225
+7,2,,CP,alpha,0.004969559525880709
+7,2,,CP,batch_size,64
+7,2,,CP,hidden_layer_sizes,"(128, 64)"
+7,2,,CP,learning_rate_init,0.0005753448331558708
+7,2,,CP,tol,1.7393745944806976e-05
+7,2,,CP,inner_nrmse,0.08442032059695026
+7,3,,CT,alpha,0.07239774053661006
+7,3,,CT,batch_size,256
+7,3,,CT,hidden_layer_sizes,"(128, 64)"
+7,3,,CT,learning_rate_init,0.002843690603329668
+7,3,,CT,tol,0.00016206567392037187
+7,3,,CT,inner_nrmse,0.08749532544262566
+7,3,,CP,alpha,6.584970818505353e-05
+7,3,,CP,batch_size,128
+7,3,,CP,hidden_layer_sizes,"(128, 64)"
+7,3,,CP,learning_rate_init,0.0008236121944482091
+7,3,,CP,tol,0.0009478675948634674
+7,3,,CP,inner_nrmse,0.09076702948856874
+7,4,,CT,alpha,0.004969559525880709
+7,4,,CT,batch_size,64
+7,4,,CT,hidden_layer_sizes,"(128, 64)"
+7,4,,CT,learning_rate_init,0.0005753448331558708
+7,4,,CT,tol,1.7393745944806976e-05
+7,4,,CT,inner_nrmse,0.0887752188122512
+7,4,,CP,alpha,0.004969559525880709
+7,4,,CP,batch_size,64
+7,4,,CP,hidden_layer_sizes,"(128, 64)"
+7,4,,CP,learning_rate_init,0.0005753448331558708
+7,4,,CP,tol,1.7393745944806976e-05
+7,4,,CP,inner_nrmse,0.07701687887190685
+8,0,,CT,alpha,0.0001313028028065861
+8,0,,CT,batch_size,128
+8,0,,CT,hidden_layer_sizes,"(128, 64)"
+8,0,,CT,learning_rate_init,0.0008216908785704095
+8,0,,CT,tol,0.0006074996073425694
+8,0,,CT,inner_nrmse,0.0984810175676875
+8,0,,CP,alpha,0.06581332043291807
+8,0,,CP,batch_size,256
+8,0,,CP,hidden_layer_sizes,"(64, 64)"
+8,0,,CP,learning_rate_init,0.0018571470500322541
+8,0,,CP,tol,0.00011423254155608379
+8,0,,CP,inner_nrmse,0.0948309061892381
+8,1,,CT,alpha,0.0001313028028065861
+8,1,,CT,batch_size,128
+8,1,,CT,hidden_layer_sizes,"(128, 64)"
+8,1,,CT,learning_rate_init,0.0008216908785704095
+8,1,,CT,tol,0.0006074996073425694
+8,1,,CT,inner_nrmse,0.11586052183270708
+8,1,,CP,alpha,0.06581332043291807
+8,1,,CP,batch_size,256
+8,1,,CP,hidden_layer_sizes,"(64, 64)"
+8,1,,CP,learning_rate_init,0.0018571470500322541
+8,1,,CP,tol,0.00011423254155608379
+8,1,,CP,inner_nrmse,0.09646087463637538
+8,2,,CT,alpha,0.07239774053661006
+8,2,,CT,batch_size,256
+8,2,,CT,hidden_layer_sizes,"(128, 64)"
+8,2,,CT,learning_rate_init,0.002843690603329668
+8,2,,CT,tol,0.00016206567392037187
+8,2,,CT,inner_nrmse,0.10916995507118778
+8,2,,CP,alpha,0.07239774053661006
+8,2,,CP,batch_size,256
+8,2,,CP,hidden_layer_sizes,"(128, 64)"
+8,2,,CP,learning_rate_init,0.002843690603329668
+8,2,,CP,tol,0.00016206567392037187
+8,2,,CP,inner_nrmse,0.10020910647392199
+8,3,,CT,alpha,0.07239774053661006
+8,3,,CT,batch_size,256
+8,3,,CT,hidden_layer_sizes,"(128, 64)"
+8,3,,CT,learning_rate_init,0.002843690603329668
+8,3,,CT,tol,0.00016206567392037187
+8,3,,CT,inner_nrmse,0.09228166185428631
+8,3,,CP,alpha,0.07239774053661006
+8,3,,CP,batch_size,256
+8,3,,CP,hidden_layer_sizes,"(128, 64)"
+8,3,,CP,learning_rate_init,0.002843690603329668
+8,3,,CP,tol,0.00016206567392037187
+8,3,,CP,inner_nrmse,0.09663366544376768
+8,4,,CT,alpha,0.07239774053661006
+8,4,,CT,batch_size,256
+8,4,,CT,hidden_layer_sizes,"(128, 64)"
+8,4,,CT,learning_rate_init,0.002843690603329668
+8,4,,CT,tol,0.00016206567392037187
+8,4,,CT,inner_nrmse,0.10691364689592309
+8,4,,CP,alpha,6.584970818505353e-05
+8,4,,CP,batch_size,128
+8,4,,CP,hidden_layer_sizes,"(128, 64)"
+8,4,,CP,learning_rate_init,0.0008236121944482091
+8,4,,CP,tol,0.0009478675948634674
+8,4,,CP,inner_nrmse,0.09352003585374569
+9,0,,CT,alpha,0.07239774053661006
+9,0,,CT,batch_size,256
+9,0,,CT,hidden_layer_sizes,"(128, 64)"
+9,0,,CT,learning_rate_init,0.002843690603329668
+9,0,,CT,tol,0.00016206567392037187
+9,0,,CT,inner_nrmse,0.09698053995233712
+9,0,,CP,alpha,0.07239774053661006
+9,0,,CP,batch_size,256
+9,0,,CP,hidden_layer_sizes,"(128, 64)"
+9,0,,CP,learning_rate_init,0.002843690603329668
+9,0,,CP,tol,0.00016206567392037187
+9,0,,CP,inner_nrmse,0.08966946287544013
+9,1,,CT,alpha,0.06581332043291807
+9,1,,CT,batch_size,256
+9,1,,CT,hidden_layer_sizes,"(64, 64)"
+9,1,,CT,learning_rate_init,0.0018571470500322541
+9,1,,CT,tol,0.00011423254155608379
+9,1,,CT,inner_nrmse,0.09751663542611472
+9,1,,CP,alpha,0.0023646213762098817
+9,1,,CP,batch_size,64
+9,1,,CP,hidden_layer_sizes,"(64, 64)"
+9,1,,CP,learning_rate_init,0.0018008052028352993
+9,1,,CP,tol,0.0007927606898335427
+9,1,,CP,inner_nrmse,0.10282112424083718
+9,2,,CT,alpha,0.0001313028028065861
+9,2,,CT,batch_size,128
+9,2,,CT,hidden_layer_sizes,"(128, 64)"
+9,2,,CT,learning_rate_init,0.0008216908785704095
+9,2,,CT,tol,0.0006074996073425694
+9,2,,CT,inner_nrmse,0.09763916961661573
+9,2,,CP,alpha,0.0001313028028065861
+9,2,,CP,batch_size,128
+9,2,,CP,hidden_layer_sizes,"(128, 64)"
+9,2,,CP,learning_rate_init,0.0008216908785704095
+9,2,,CP,tol,0.0006074996073425694
+9,2,,CP,inner_nrmse,0.08858084155455608
+9,3,,CT,alpha,0.07239774053661006
+9,3,,CT,batch_size,256
+9,3,,CT,hidden_layer_sizes,"(128, 64)"
+9,3,,CT,learning_rate_init,0.002843690603329668
+9,3,,CT,tol,0.00016206567392037187
+9,3,,CT,inner_nrmse,0.07742586756782342
+9,3,,CP,alpha,0.004969559525880709
+9,3,,CP,batch_size,64
+9,3,,CP,hidden_layer_sizes,"(128, 64)"
+9,3,,CP,learning_rate_init,0.0005753448331558708
+9,3,,CP,tol,1.7393745944806976e-05
+9,3,,CP,inner_nrmse,0.06832535523756182
+9,4,,CT,alpha,6.584970818505353e-05
+9,4,,CT,batch_size,128
+9,4,,CT,hidden_layer_sizes,"(128, 64)"
+9,4,,CT,learning_rate_init,0.0008236121944482091
+9,4,,CT,tol,0.0009478675948634674
+9,4,,CT,inner_nrmse,0.10955691793088945
+9,4,,CP,alpha,6.584970818505353e-05
+9,4,,CP,batch_size,128
+9,4,,CP,hidden_layer_sizes,"(128, 64)"
+9,4,,CP,learning_rate_init,0.0008236121944482091
+9,4,,CP,tol,0.0009478675948634674
+9,4,,CP,inner_nrmse,0.09195480195033588

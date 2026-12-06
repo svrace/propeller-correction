@@ -1,0 +1,5 @@
+repeat,fold,holdout,target,name,value
+0,0,,CT,intercept,-0.0015576409426462517
+0,0,,CT,slope,0.9439431155381149
+0,0,,CP,intercept,-0.002023977842700052
+0,0,,CP,slope,1.0026509783598052

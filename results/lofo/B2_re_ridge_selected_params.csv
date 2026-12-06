@@ -1,0 +1,13 @@
+repeat,fold,holdout,target,name,value
+0,0,Slow Flyer,CT,alpha,357.7501543082695
+0,0,Slow Flyer,CT,inner_nrmse,0.10616521279079215
+0,0,Slow Flyer,CP,alpha,224.2012371372442
+0,0,Slow Flyer,CP,inner_nrmse,0.10244856976946476
+0,1,Sport,CT,alpha,165.98654663071267
+0,1,Sport,CT,inner_nrmse,0.12971541950020252
+0,1,Sport,CP,alpha,0.001322240284589594
+0,1,Sport,CP,inner_nrmse,0.09633298978657613
+0,2,Thin Electric,CT,alpha,357.7501543082695
+0,2,Thin Electric,CT,inner_nrmse,0.10696120689919864
+0,2,Thin Electric,CP,alpha,605.3082080079017
+0,2,Thin Electric,CP,inner_nrmse,0.12749475568422
