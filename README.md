@@ -24,7 +24,34 @@ Download the three archives into `data/raw/` (keep the file names):
 The `.zipx` files are LZMA-compressed zip archives; Python's `zipfile` reads them directly, so
 nothing needs to be extracted. UIUC asks that its data be cited (see the paper's references).
 
-## Run
+The paper's results use APC's February 2026 release (the `202602` in the file names). APC replaces
+these files when it updates its data, and a newer release gives slightly different APC tables. To check
+that you have the same files, compare their SHA-256 checksums (`certutil -hashfile <file> SHA256` on
+Windows, `sha256sum <file>` on Linux and macOS):
+
+| File | SHA-256 |
+|---|---|
+| `UIUC-propDB.zip` | `089b66db10391b9a3ad53aac1b95fa63d24bb7130f0dc1e6a4e7d971c5645995` |
+| `PERFILES_WEB-202602.zipx` | `fdeaee160617b4006c6a96335050091af4349a1dd33362a1b1b6e74dfa77561f` |
+| `PE0-FILES_WEB-202602.zipx` | `85a97375dd9ffaeb38022cef1b5d79ac86c56f2960e9917369ad0e55ce37df38` |
+
+## Check the results (about a minute, no data needed)
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run pytest                                   # the data tests skip while data/raw is empty
+uv run python scripts/05_report_tables.py       # every table, statistic and paper number from the stored runs
+```
+
+Script 05 reads the MLflow store `mlflow.db` if it is there (it is in the course submission, not in
+this repository), otherwise the exported runs in `results/mlflow_runs.csv`. Without the prediction
+files it takes the J-band errors from `results/baselines_by_band.csv` and keeps
+`figures/examples_ct.pdf`. In a git clone, `git status` afterwards shows no changes: the rebuilt files
+are identical to the ones in the repository.
+
+## Run everything from the raw data
 
 Requires [uv](https://docs.astral.sh/uv/). Versions are pinned in `uv.lock`; the seed is 0 everywhere.
 

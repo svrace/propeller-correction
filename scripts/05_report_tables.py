@@ -4,6 +4,11 @@ Reads the runs written by scripts 02-04 (experiment config.EXPERIMENT), checks t
 result file matches the metrics logged in its run, runs the statistical comparisons and writes
 results/*.csv, results/mlflow_runs.csv, paper/tables/*.tex and figures/*.pdf.
 
+It also works from a clone of the repository, which has neither the MLflow store nor the prediction
+files: it then reads the exported runs (results/mlflow_runs.csv) and the stored J-band errors
+(results/baselines_by_band.csv), and keeps figures/examples_ct.pdf. Every table and number can thus be
+checked in about a minute without the data.
+
 Statistics (propcorr.comparison): Wilcoxon signed-rank across propellers (primary) and the corrected
 resampled t-test over folds (secondary), both on the metric shown in the table, both Holm-corrected.
 
@@ -36,9 +41,16 @@ TAB = config.ROOT / "paper" / "tables"
 
 
 def runs_df():
+    """Finished runs of the experiment: from the MLflow store, or from its export if there is no store."""
+    store = config.ROOT / "mlflow.db"
+    if config.MLFLOW_URI == f"sqlite:///{store}" and not store.exists():
+        print("No MLflow store (mlflow.db): using the exported runs in results/mlflow_runs.csv.")
+        return pd.read_csv(config.RESULTS_DIR / "mlflow_runs.csv", float_precision="round_trip")
     mlflow.set_tracking_uri(config.MLFLOW_URI)
     r = mlflow.search_runs(experiment_names=[config.EXPERIMENT])
-    r = r[r["status"] == "FINISHED"]
+    r = r[r["status"] == "FINISHED"].sort_values(["start_time", "run_id"], ascending=[False, True])
+    first = ["run_id", "experiment_id", "status", "artifact_uri", "start_time", "end_time"]
+    r = r[first + sorted(c for c in r.columns if c not in first)]   # MLflow's column order varies between runs
     r.to_csv(config.RESULTS_DIR / "mlflow_runs.csv", index=False)
     return r
 
@@ -163,9 +175,15 @@ def band_breakdown(scheme, models):
     nrmse_prop divides by the propeller's overall mean |C| (the denominator of the headline NRMSE), so the
     bands are on one scale; rmse is absolute. Efficiency only where measured C_T >= 0.01, as elsewhere.
     """
+    files = [config.RESULTS_DIR / scheme / f"{m}_predictions.csv.gz" for m in models]
+    if not all(f.exists() for f in files):          # prediction files are not in the repository
+        print("No prediction files: using the stored J-band errors in results/baselines_by_band.csv.")
+        out = pd.read_csv(config.RESULTS_DIR / "baselines_by_band.csv", float_precision="round_trip")
+        out["band"] = pd.Categorical(out["band"], ["low", "mid", "cruise"])
+        return out.sort_values(["model", "band"]).reset_index(drop=True)
     rows = []
-    for m in models:
-        p = pd.read_csv(config.RESULTS_DIR / scheme / f"{m}_predictions.csv.gz")
+    for m, f in zip(models, files):
+        p = pd.read_csv(f)
         p["band"] = ev.j_band(p["J_rel"]).to_numpy()
         for c in ("CT", "CP"):
             p[f"s_{c}"] = p.groupby(["repeat", "prop_id"])[c].transform(lambda s: s.abs().mean())
@@ -443,12 +461,17 @@ def figure_boxplots(per_prop):
         ax.grid(axis="y", visible=False)
     axes[0].set_yticks(range(1, len(models) + 1), [SHORT[m] for m in models])
     axes[0].invert_yaxis()
-    fig.savefig(config.FIGURES_DIR / "baselines_box.pdf")
+    fig.savefig(config.FIGURES_DIR / "baselines_box.pdf", metadata={"CreationDate": None})   # same file on every run
     plt.close(fig)
 
 
 def figure_examples(per_prop, G):
     """Measured vs APC vs held-out predictions for a typical Thin Electric and a typical Sport propeller."""
+    needed = [config.PROCESSED_DIR / "props.csv"] + [config.RESULTS_DIR / G / f"{m}_predictions.csv.gz"
+                                                     for m in ("B3_hgb", HYBRID)]
+    if not all(f.exists() for f in needed):
+        print("No prediction files or processed data: keeping the existing figures/examples_ct.pdf.")
+        return
     plotting.setup()
     b0 = per_prop["B0_APC"].groupby("prop_id").mean(numeric_only=True)
     meta = pd.read_csv(config.PROCESSED_DIR / "props.csv").set_index("prop_id")
@@ -475,7 +498,7 @@ def figure_examples(per_prop, G):
     h, lab = axes[0].get_legend_handles_labels()
     fig.legend(h, lab, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, handlelength=1.6,
                columnspacing=0.8)
-    fig.savefig(config.FIGURES_DIR / "examples_ct.pdf")
+    fig.savefig(config.FIGURES_DIR / "examples_ct.pdf", metadata={"CreationDate": None})
     plt.close(fig)
     (config.RESULTS_DIR / "example_props.json").write_text(json.dumps(picks))
 
